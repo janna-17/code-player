@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Code Player</title>
+    
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    
+    <style>
+        /* --- Layout & Centering --- */
+        :root {
+            --bg-dark: #1e1e1e;
+            --bg-header: #2d2d2d;
+            --accent: #007acc;
+            --accent-hover: #005a9e;
+            --text-main: #e0e0e0;
+            --border: #3c3c3c;
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #121212; /* Dark outer background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The Centered App Window */
+        #container {
+            width: 90vw;
+            height: 85vh;
+            background-color: var(--bg-dark);
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border);
+        }
+
+        /* --- Navigation Bar --- */
+        #titlebar {
+            background-color: var(--bg-header);
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        #title {
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+
+        #run {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        #run:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 122, 204, 0.3);
+        }
+
+        /* --- Tabs Styling --- */
+        #tabs {
+            flex: 1;
+            border: none;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ui-tabs-nav {
+            background: #252526 !important;
+            border: none !important;
+            padding: 0 10px !important;
+        }
+
+        .ui-tabs-nav li {
+            background: transparent !important;
+            border: none !important;
+            margin-top: 5px !important;
+        }
+
+        .ui-tabs-nav li a {
+            color: #969696 !important;
+            padding: 10px 20px !important;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .ui-tabs-nav li.ui-tabs-active {
+            background: var(--bg-dark) !important;
+            border-radius: 4px 4px 0 0 !important;
+        }
+
+        .ui-tabs-nav li.ui-tabs-active a {
+            color: #ffffff !important;
+        }
+
+        /* --- Editors --- */
+        .codecontainer {
+            flex: 1;
+            padding: 0 !important;
+            background: var(--bg-dark);
+            height: calc(100% - 45px);
+        }
+
+        textarea.code {
+            width: 100%;
+            height: 100%;
+            background-color: #1e1e1e;
+            color: #9cdcfe; /* Soft blue code color */
+            border: none;
+            padding: 20px;
+            box-sizing: border-box;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            resize: none;
+            outline: none;
+        }
+
+        /* --- Preview Panel --- */
+        #resultContainer {
+            height: 100%;
+            background: white; /* Clean slate for the output */
+        }
+
+        #resultFrame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="titlebar">
+            <div id="title">CODE<span style="color:var(--accent)">PLAYER</span></div>
+            <button id="run">Run Script</button>
+        </div>
+
+        <div id="tabs">
+            <ul>
+                <li><a href="#htmlContainer">index.html</a></li>
+                <li><a href="#cssContainer">style.css</a></li>
+                <li><a href="#jsContainer">script.js</a></li>
+                <li><a href="#resultContainer">Live Preview</a></li>
+            </ul>
+
+            <div class="codecontainer" id="htmlContainer">
+                <textarea class="code" id="html" spellcheck="false">
+<div class="welcome-box">
+  <h1>Code Player Active</h1>
+  <p>Edit the tabs above and click Run to see changes.</p>
+  <button id="btn">Click for Magic</button>
+</div></textarea>
+            </div>
+
+            <div class="codecontainer" id="cssContainer">
+                <textarea class="code" id="css" spellcheck="false">
+body { 
+    margin: 0; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background: #0f172a;
+    color: white;
+}
+.welcome-box {
+    text-align: center;
+    padding: 40px;
+    border-radius: 20px;
+    background: #1e293b;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+button {
+    background: #38bdf8;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    color: #0f172a;
+    font-weight: bold;
+    cursor: pointer;
+}</textarea>
+            </div>
+
+            <div class="codecontainer" id="jsContainer">
+                <textarea class="code" id="js" spellcheck="false">
+document.getElementById('btn').onclick = function() {
+    alert('JavaScript is working!');
+    document.body.style.background = '#4f46e5';
+};</textarea>
+            </div>
+
+            <div id="resultContainer">
+                <iframe id="resultFrame"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(function() {
+            // Initialize the tabs
+            $("#tabs").tabs();
+
+            // The Logic to Run the Code
+            $("#run").click(function() {
+                const html = $("#html").val();
+                const css = $("#css").val();
+                const js = $("#js").val();
+
+                const frame = document.getElementById('resultFrame');
+                const frameDoc = frame.contentDocument || frame.contentWindow.document;
+
+                // Build the full HTML structure to inject
+                const content = `
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <style>${css}<\/style>
+                    </head>
+                    <body>
+                        ${html}
+                        <script>
+                            try {
+                                ${js}
+                            } catch (e) {
+                                console.error("Error in your JS:", e);
+                            }
+                        <\/script>
+                    </body>
+                    </html>
+                `;
+
+                // Wipe the iframe and write new content
+                frameDoc.open();
+                frameDoc.write(content);
+                frameDoc.close();
+
+                // Automatically switch to the Result tab
+                $("#tabs").tabs("option", "active", 3);
+            });
+        });
+    </script>
+</body>
+</html>
